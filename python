@@ -1,0 +1,23 @@
+def leggi_numero(messaggio):
+    while True:
+        try:
+            return float(input(messaggio))
+        except ValueError:
+            print("Valore non valido, riprova.")
+
+def main():
+    n = int(leggi_numero("Quante coppie vuoi inserire? "))
+
+    coppie = []
+    for i in range(1, n + 1):
+        print(f"\nCoppia {i}")
+        a = leggi_numero("Primo numero: ")
+        b = leggi_numero("Secondo numero: ")
+        coppie.append((a, b))
+
+    print("\nRisultati:")
+    for i, (a, b) in enumerate(coppie, start=1):
+        print(f"Coppia {i} ({a}, {b}) -> somma={a+b}, prodotto={a*b}")
+
+if __name__ == "__main__":
+    main()
